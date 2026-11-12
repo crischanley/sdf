@@ -1,0 +1,2055 @@
+/* --- GLOBAL RESET --- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #e0e0e0;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- SIDEBAR MECHANICS --- */
+.sidebar {
+    width: 280px;
+    background: #d3d3d3;
+    border-right: 5px solid #000000;
+    height: 100vh;
+    position: fixed;
+    left: -300px; 
+    top: 0;
+    z-index: 2000; 
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 25px;
+    box-shadow: 10px 0px 0px #000000; 
+    pointer-events: none;
+    visibility: hidden;
+
+    /* --- DAGDAG ITO PARA SA SCROLLBAR --- */
+    overflow-y: auto; /* Lalabas lang ang scrollbar pag kulang ang space */
+    overflow-x: hidden; /* Iwasan ang side-scrolling sa loob ng sidebar */
+}
+
+/* Styling para sa scrollbar sa loob ng sidebar */
+.sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: #d3d3d3; /* Kaparehas ng sidebar bg */
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #000000; /* Itim na scroll handle para sa brutalist look */
+    border: 2px solid #d3d3d3;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: #333333;
+}
+
+.sidebar.active {
+    left: 0; 
+    pointer-events: auto;
+    visibility: visible;
+}
+
+.close-sidebar {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 40px;
+    font-weight: 900;
+    color: #000000;
+    text-decoration: none;
+    transition: 0.2s;
+    line-height: 0.8;
+}
+
+.sidebar-header h3 {
+    font-weight: 900;
+    font-size: 2.2rem;
+    border-bottom: 5px solid #000000;
+    padding-bottom: 10px;
+    margin: 20px 0 0 0;
+}
+
+.sidebar-links {
+    list-style: none;
+    padding: 0;
+    margin-top: 40px;
+}
+
+.sidebar-links li { 
+    margin-bottom: 15px; 
+}
+
+.sidebar-links a {
+    text-decoration: none;
+    color: #000000;
+    font-weight: 900;
+    font-size: 1.1rem;
+    display: block;
+    padding: 12px;
+    border: 3px solid transparent;
+}
+
+.sidebar-links a:hover, 
+.sidebar-links a.active {
+    background: #fff;
+    border: 3px solid #000000;
+    box-shadow: 6px 6px 0px #000000;
+}
+
+/* --- LAYOUT --- */
+.admin-body-layout, 
+.dashboard-body { 
+    display: block; 
+    width: 100%;
+    min-height: 100vh;
+}
+
+.bg-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.dashboard-container, 
+.dashboard-container-admin {
+    padding: 0 30px;
+}
+
+/* --- HAMBURGER MENU (Registrar Video Style) --- */
+.hamburger-container {
+    position: relative;
+    width: 40px;
+    height: 28px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 1100;
+}
+
+#label-check {
+    display: none;
+}
+
+.hamburger-label {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.hamburger-label div {
+    width: 100%;
+    height: 5px;
+    background-color: #000000;
+}
+
+/* --- HEADERS & NAVIGATION --- */
+.admin-header {
+    display: flex;
+    align-items: center;
+    background: #d3d3d3;
+    border: 5px solid #000000;
+    padding: 20px 30px;
+    box-shadow: 6px 6px 0px #000000;
+    margin: 30px;
+    position: relative;
+}
+
+/* --- STUDENT NAV-BAR (TO MATCH ADMIN SIZE) --- */
+.nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #d3d3d3;
+    border: 5px solid #000000;
+    box-shadow: 6px 6px 0px #000000;
+    margin: 30px;
+    padding: 18px 30px;
+    min-height: 88px;
+    position: relative;
+    width: auto;
+}
+
+.nav-bar .hamburger-container {
+    width: 42px;
+    height: 34px;
+    flex-shrink: 0;
+}
+
+.nav-bar .hamburger-label div {
+    height: 5px;
+}
+
+.admin-header .welcome-text { 
+    color: #000000; 
+    margin: 0; 
+    text-transform: uppercase; 
+    font-weight: 900;
+    font-size: 1.2rem;
+    font-family: Arial, Helvetica, sans-serif;
+    letter-spacing: 1px;
+    text-align: center;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: calc(100% - 160px);
+    width: max-content;
+}
+
+.nav-bar .welcome-text {
+    color: #000000;
+    margin: 0;
+    text-transform: uppercase;
+    font-weight: 900;
+    font-size: 1.15rem;
+    font-family: Arial, Helvetica, sans-serif;
+    letter-spacing: 1px;
+    text-align: center;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: calc(100% - 160px);
+    width: max-content;
+}
+
+/* Shared phone header sizing for student and admin pages. */
+@media (max-width: 640px) {
+    .admin-header,
+    .nav-bar {
+        min-height: 88px;
+        margin: 18px 14px;
+        padding: 16px 18px;
+    }
+
+    .admin-header .welcome-text,
+    .nav-bar .welcome-text {
+        top: 50%;
+        transform: translate(-50%, -50%);
+        max-width: calc(100% - 60px);
+        white-space: nowrap;
+        font-size: clamp(.78rem, 3.4vw, .96rem);
+        line-height: 1.15;
+        letter-spacing: .03em;
+    }
+
+    .admin-header .hamburger-container,
+    .nav-bar .hamburger-container {
+        width: 34px;
+        height: 26px;
+        flex-shrink: 0;
+    }
+}
+
+/* --- LOGIN & REGISTER FORM --- */
+.form-container {
+    width: 450px;
+    perspective: 1200px; 
+    transition: all 0.5s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.form-container.login-mode {
+    width: 380px; 
+}
+
+.form-inner {
+    position: relative;
+    width: 100%;
+    height: 720px; 
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), height 0.6s ease; 
+    transform-style: preserve-3d;
+}
+
+.login-mode .form-inner {
+    height: 420px; 
+}
+
+.form-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    background: #d3d3d3;
+    border: 5px solid #000000;
+    box-shadow: 8px 8px 0px #000000;
+    padding: 25px; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+}
+
+.register-face { 
+    transform: rotateY(180deg); 
+}
+
+.form-title {
+    font-size: 2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-top: 0;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* --- FORM ELEMENTS --- */
+input[type="text"], 
+input[type="email"], 
+input[type="password"], 
+select {
+    width: 100%;
+    padding: 10px; 
+    margin-bottom: 10px; 
+    border: 3px solid #000000;
+    background: #fff;
+    font-weight: bold;
+    box-shadow: 4px 4px 0px #000000;
+}
+
+/* --- TOGGLE SWITCH --- */
+.switch-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    font-weight: 900;
+    text-transform: uppercase;
+    background: #fff;
+    padding: 10px 20px;
+    border: 4px solid #000000;
+    box-shadow: 6px 6px 0px #000000;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.switch-wrapper:hover {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0px #000000;
+}
+
+#label-login, 
+#label-signup {
+    color: #888888;
+    transition: 0.3s;
+}
+
+#label-login.active, 
+#label-signup.active {
+    color: #000000;
+    text-decoration: underline;
+}
+
+.switch-toggle {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 32px;
+}
+
+.switch-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    bottom: 0;
+    background-color: #fff;
+    transition: 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border: 3px solid #000000;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 4px;
+    bottom: 4px;
+    background-color: #000000;
+    transition: 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+input:checked + .slider {
+    background-color: #f44336;
+}
+
+input:checked + .slider:before {
+    transform: translateX(28px);
+    background-color: #fff;
+}
+
+/* --- BUTTONS --- */
+.btn-main, 
+.btn-submit-request {
+    width: 100%;
+    padding: 14px;
+    background: #fff;
+    color: #000000;
+    font-weight: 900;
+    border: 3px solid #000000;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.1s;
+    box-shadow: 6px 6px 0px #000000;
+    margin-top: auto;
+}
+
+.btn-main:hover, 
+.btn-submit-request:hover {
+    box-shadow: 2px 2px 0px #000000;
+    transform: translate(3px, 3px);
+}
+
+.btn-main:active, 
+.btn-submit-request:active {
+    background: #e0e0e0;
+    transform: translate(6px, 6px);
+}
+
+.role-switch { 
+    display: flex; 
+    margin-bottom: 12px; 
+}
+
+.role-switch button {
+    flex: 1;
+    padding: 8px;
+    border: 3px solid #000000;
+    background: #fff;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.role-switch button.active { 
+    background: #000000; 
+    color: #fff; 
+}
+
+/* --- LOGOUT BUTTON --- */
+.logout-btn, 
+.logout-link {
+    text-decoration: none;
+    color: #000000;
+    font-weight: 900;
+    padding: 10px 20px;
+    border: 3px solid #000000;
+    background: #fff;
+    box-shadow: 4px 4px 0px #000000;
+    font-size: 0.8rem;
+    transition: 0.1s;
+    cursor: pointer;
+    display: inline-block;
+    width: 200px;
+    max-width: 100%;
+    text-align: center;
+}
+
+.logout-btn:hover, 
+.logout-link:hover {
+    box-shadow: 2px 2px 0px #000000;
+    transform: translate(3px, 3px);
+}
+
+.logout-btn:active, 
+.logout-link:active { 
+    box-shadow: 0px 0px 0px #000000; 
+    transform: translate(4px, 4px); 
+}
+
+/* --- APPROVAL & DELETE BUTTONS --- */
+.approve-btn, 
+.delete-btn-admin {
+    text-decoration: none;
+    color: #000000;
+    font-weight: 900;
+    padding: 8px 15px;
+    border: 3px solid #000000;
+    background: #fff;
+    box-shadow: 4px 4px 0px #000000;
+    font-size: 0.8rem;
+    transition: 0.1s;
+    cursor: pointer;
+}
+
+.approve-btn:active, 
+.delete-btn-admin:active { 
+    box-shadow: 0px 0px 0px #000000; 
+    transform: translate(4px, 4px); 
+}
+
+/* --- TABLES & CARDS --- */
+.dashboard-card, 
+.dashboard-card-admin {
+    background: #d3d3d3;
+    border: 5px solid #000000;
+    box-shadow: 8px 8px 0px #000000;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.dashboard-card { 
+    background: #fff; 
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 4px solid #000000;
+}
+
+th { 
+    background: #000000; 
+    color: #fff; 
+    padding: 12px; 
+    text-align: left; 
+    text-transform: uppercase; 
+    font-weight: 900; 
+}
+
+td { 
+    padding: 12px; 
+    border: 3px solid #000000; 
+    font-weight: bold; 
+    color: #000000; 
+}
+
+/* --- STATUS PILLS --- */
+.status-pill {
+    padding: 6px 10px;
+    border: 2px solid #000000;
+    font-size: 0.75rem;
+    font-weight: 900;
+    display: inline-block;
+    box-shadow: 3px 3px 0px #000000;
+    text-transform: uppercase;
+}
+
+.status-pill.pending {
+    background: #ffeb3b; 
+    color: #000; 
+}
+
+.status-pill.on-hold {
+    background: #f44336; 
+    color: #fff; 
+}
+
+.status-pill.ready-for-release {
+    background: #9c27b0; 
+    color: #fff; 
+}
+
+.status-pill.released {
+    background: #2196f3; 
+    color: #fff; 
+}
+
+/* --- CUSTOM CHECKBOX --- */
+.item-label {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    transition: color 0.3s;
+}
+
+.item-label input[type="checkbox"] {
+    display: none;
+}
+
+.item-label::before {
+    content: "";
+    width: 24px;
+    height: 24px;
+    border: 3px solid #000000;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    transition: background-color 0.3s, border-color 0.3s, transform 0.3s;
+    flex-shrink: 0;
+}
+
+.item-label:hover::before {
+    background-color: #e0e0e0;
+    transform: scale(1.1);
+}
+
+.item-label:has(input[type="checkbox"]:checked)::before {
+    content: "\2713";
+    color: #fff;
+    font-size: 16px;
+    background-color: #000000;
+    border-color: #000000;
+    transform: scale(1.1) rotateZ(360deg) rotateY(360deg);
+    transition: background-color 0.5s, transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.item-label input[type="checkbox"]:focus + ::before {
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Unified student page styling: clear black, white, and gray components. */
+:root {
+    --student-ink: #000;
+    --student-paper: #fff;
+    --student-panel: #d3d3d3;
+    --student-soft: #f2f2f2;
+}
+
+/* Match the strong, simple cards used on Request History. */
+.dashboard-body .student-overview-card,
+.dashboard-body .form-card,
+.dashboard-body .gate-card,
+.dashboard-body .profile-card,
+.dashboard-body .contact-section,
+.dashboard-body .receipt-card {
+    color: var(--student-ink);
+    background: var(--student-paper);
+    border: 4px solid var(--student-ink);
+    border-radius: 0;
+    box-shadow: 8px 8px 0 var(--student-ink);
+}
+
+.dashboard-body .student-overview-card,
+.dashboard-body .form-card,
+.dashboard-body .gate-card,
+.dashboard-body .profile-card,
+.dashboard-body .contact-section {
+    padding: 24px;
+}
+
+.dashboard-body .student-profile-item,
+.dashboard-body .required-doc-list li,
+.dashboard-body .profile-field,
+.dashboard-body .contact-details,
+.dashboard-body .receipt-box {
+    color: var(--student-ink);
+    background: var(--student-soft);
+    border-color: var(--student-ink);
+}
+
+.dashboard-body .fee-banner {
+    color: var(--student-ink);
+    background: #fff3cd;
+}
+
+/* Keep actions bold with crisp borders and bright accents. */
+.dashboard-body .notice-btn,
+.dashboard-body .btn-continue,
+.dashboard-body .btn-cancel-modal,
+.dashboard-body .profile-action,
+.dashboard-body .uv-notice-btn,
+.dashboard-body .uv-btn-yes,
+.dashboard-body .menu-pdf,
+.dashboard-body .menu-png {
+    color: var(--student-ink);
+    background: var(--student-panel);
+    border: 3px solid var(--student-ink);
+    box-shadow: 4px 4px 0 var(--student-ink);
+}
+
+.dashboard-body .notice-btn,
+.dashboard-body .uv-notice-btn { background: #2ecc71; }
+.dashboard-body .btn-continue,
+.dashboard-body .profile-action { background: #ffd43b; }
+.dashboard-body .btn-cancel-modal { color: #fff; background: #ff4d4d; }
+.dashboard-body .uv-btn-yes { color: #fff; background: #084cdf; }
+.dashboard-body .menu-pdf { background: #fe4365; }
+.dashboard-body .menu-png { background: #62c2e4; }
+
+.dashboard-body .rating-row label.is-selected span,
+.dashboard-body .rating-row label.is-hovered span { color: #2ecc71; }
+.dashboard-body .profile-action:hover,
+.dashboard-body .profile-action:focus-visible { background: #ffd43b; }
+.dashboard-body .contact-details.open { border-top-color: var(--student-ink); }
+
+/* Receipt links and file labels stay readable against the light panels. */
+.dashboard-body .receipt-page a:not(.logout-link):not(.sidebar-links a),
+.dashboard-body .receipt-page a[style*="color:"] {
+    color: var(--student-ink) !important;
+    text-decoration: underline;
+}
+.dashboard-body .receipt-page .menu-print {
+    color: var(--student-ink);
+    background: var(--student-paper);
+}
+
+@media (max-width: 640px) {
+    .dashboard-body .student-overview-card,
+    .dashboard-body .form-card,
+    .dashboard-body .gate-card,
+    .dashboard-body .profile-card,
+    .dashboard-body .contact-section,
+    .dashboard-body .receipt-card {
+        padding: 18px 15px;
+        box-shadow: 5px 5px 0 var(--student-ink);
+    }
+}
+
+/* Student pages use the same gray, white, and black palette as admin/history. */
+html body.dashboard-body {
+    color: #000 !important;
+    background: #e0e0e0 !important;
+}
+
+html body.dashboard-body .admin-header {
+    color: #000 !important;
+    background: #d3d3d3 !important;
+    border: 5px solid #000 !important;
+    border-radius: 0 !important;
+    box-shadow: 6px 6px 0 #000 !important;
+}
+
+html body.dashboard-body :is(
+    .student-overview-card,
+    .form-card,
+    .gate-card,
+    .profile-card,
+    .contact-section,
+    .receipt-card,
+    .dashboard-card
+) {
+    color: #000 !important;
+    background: #fff !important;
+    border: 5px solid #000 !important;
+    border-radius: 0 !important;
+    box-shadow: 8px 8px 0 #000 !important;
+}
+
+html body.dashboard-body .contact-section {
+    padding: 0 !important;
+    border: 3px solid #000 !important;
+    box-shadow: 6px 6px 0 #000 !important;
+}
+
+html body.dashboard-body :is(
+    .student-profile-item,
+    .required-doc-list li,
+    .profile-field,
+    .contact-details,
+    .receipt-box
+) {
+    color: #000 !important;
+    background: #f2f2f2 !important;
+    border-color: #000 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html body.dashboard-body .contact-details {
+    background: #fafafa !important;
+}
+
+html body.dashboard-body .receipt-page {
+    color: #000 !important;
+    background: #e0e0e0 !important;
+}
+
+html body.dashboard-body .receipt-page .status-table,
+html body.dashboard-body .receipt-page .status-table th,
+html body.dashboard-body .receipt-page .status-table td {
+    border: 2px solid #000 !important;
+}
+
+html body.dashboard-body .receipt-page .status-table th {
+    color: #000 !important;
+    background: #f1f1f1 !important;
+}
+
+html body.dashboard-body .receipt-page .status-table td {
+    color: #000 !important;
+    background: #fff !important;
+}
+
+@media (max-width: 640px) {
+    html body.dashboard-body :is(
+        .student-overview-card,
+        .form-card,
+        .gate-card,
+        .profile-card,
+        .receipt-card,
+        .dashboard-card
+    ) {
+        box-shadow: 5px 5px 0 #000 !important;
+    }
+}
+
+
+/* Cagayan State University inspired maroon and gold portal theme. */
+:root {
+    --csu-maroon: #8f1019;
+    --csu-deep: #650912;
+    --csu-gold: #f4a51c;
+    --csu-gold-soft: #fff4dc;
+    --csu-ink: #30262a;
+    --csu-muted: #71666a;
+    --csu-paper: #fff;
+    --csu-canvas: #f7f5f3;
+    --csu-line: #e8dfdc;
+}
+
+html body,
+html body.dashboard-body,
+html body.admin-body-layout {
+    color: var(--csu-ink) !important;
+    background: var(--csu-canvas) !important;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+html body :is(.sidebar, .sidebar.active) {
+    color: #fff !important;
+    background: linear-gradient(180deg, var(--csu-maroon), var(--csu-deep)) !important;
+    border: 0 !important;
+    border-right: 4px solid var(--csu-gold) !important;
+    box-shadow: 8px 0 24px rgba(59, 8, 14, .18) !important;
+}
+
+html body .sidebar-header h3 {
+    color: #fff !important;
+    border-bottom: 2px solid rgba(255,255,255,.3) !important;
+}
+
+html body .sidebar-links a,
+html body .sidebar .close-sidebar { color: #fff !important; }
+html body .sidebar-links a { border: 0 !important; border-radius: 8px !important; }
+html body .sidebar-links a:hover,
+html body .sidebar-links a.active {
+    color: var(--csu-deep) !important;
+    background: var(--csu-gold) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+html body .sidebar::-webkit-scrollbar-track { background: var(--csu-deep); }
+html body .sidebar::-webkit-scrollbar-thumb { background: var(--csu-gold); border: 2px solid var(--csu-deep); }
+
+html body :is(.admin-header, .nav-bar) {
+    color: #fff !important;
+    background: linear-gradient(110deg, var(--csu-maroon), var(--csu-deep)) !important;
+    border: 0 !important;
+    border-bottom: 4px solid var(--csu-gold) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 22px rgba(85, 12, 20, .14) !important;
+}
+html body :is(.admin-header, .nav-bar) .welcome-text { color: #fff !important; }
+html body .hamburger-label div { background: var(--csu-gold) !important; border-radius: 4px; }
+
+html body.dashboard-body :is(.student-overview-card,.form-card,.gate-card,.profile-card,.contact-section,.receipt-card,.dashboard-card),
+html body :is(.admin-card,.admin-card-header,.dashboard-container-admin .card,.form-face,.settings-card,.history-card,.report-card) {
+    color: var(--csu-ink) !important;
+    background: var(--csu-paper) !important;
+    border: 1px solid var(--csu-line) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 5px 18px rgba(68, 41, 43, .07) !important;
+}
+html body.dashboard-body .contact-section { border: 1px solid var(--csu-line) !important; box-shadow: 0 5px 18px rgba(68,41,43,.07) !important; }
+html body :is(.admin-card-header, .card-header, .section-header) { border-bottom-color: var(--csu-line) !important; }
+html body :is(h1,h2,h3,h4,.welcome-text) { color: var(--csu-deep); }
+html body .welcome-text { color: #fff !important; }
+
+html body.dashboard-body :is(.student-profile-item,.required-doc-list li,.profile-field,.contact-details,.receipt-box),
+html body :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+    color: var(--csu-ink) !important;
+    background-color: #fff !important;
+    border: 1px solid #d8ccca !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+}
+html body input:focus, html body select:focus, html body textarea:focus {
+    outline: 3px solid rgba(244,165,28,.24) !important;
+    border-color: var(--csu-maroon) !important;
+}
+html body.dashboard-body .fee-banner { color: var(--csu-deep) !important; background: var(--csu-gold-soft) !important; border-color: #efcf8f !important; }
+html body :is(button,.btn,.button,[type=submit],.profile-action,.notice-btn,.uv-notice-btn,.btn-continue) {
+    color: #fff !important;
+    background: var(--csu-maroon) !important;
+    border: 1px solid var(--csu-maroon) !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+}
+html body :is(button,.btn,.button,[type=submit],.profile-action,.notice-btn,.uv-notice-btn,.btn-continue):hover {
+    background: var(--csu-deep) !important;
+}
+html body :is(.btn-cancel-modal,.btn-delete,.danger,.logout-link) { background: #9d2630 !important; }
+html body :is(.menu-pdf,.menu-png) { color: var(--csu-deep) !important; background: var(--csu-gold) !important; }
+html body :is(table,.status-table) { border-collapse: collapse; }
+html body :is(th,.status-table th) { color: #fff !important; background: var(--csu-maroon) !important; border-color: #d9c2bf !important; }
+html body :is(td,.status-table td) { color: var(--csu-ink) !important; background: #fff !important; border-color: var(--csu-line) !important; }
+html body a:not(.sidebar-links a) { color: var(--csu-maroon); }
+html body a:not(.sidebar-links a):hover { color: var(--csu-deep); }
+
+html body.login-page { background: radial-gradient(ellipse at top, #fff9ed, var(--csu-canvas) 58%) !important; }
+html body.login-page .form-face {
+    color: var(--csu-ink) !important;
+    background: #fff !important;
+    border: 1px solid var(--csu-line) !important;
+    border-top: 5px solid var(--csu-maroon) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 18px 50px rgba(71,16,23,.15) !important;
+}
+html body.login-page :is(.form-title,h1,h2) { color: var(--csu-deep) !important; }
+html body.login-page :is(.form-container button,.form-container [type=submit]) { background: var(--csu-maroon) !important; }
+
+@media (max-width: 640px) {
+    html body :is(.admin-header,.nav-bar) { box-shadow: 0 5px 14px rgba(85,12,20,.12) !important; }
+    html body.dashboard-body :is(.student-overview-card,.form-card,.gate-card,.profile-card,.receipt-card,.dashboard-card) { box-shadow: 0 4px 14px rgba(68,41,43,.07) !important; }
+}
+
+/* Flat portal finish: modern sans-serif typography and no raised/3D surfaces. */
+html body,
+html body *,
+html body *::before,
+html body *::after {
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+}
+
+html body :is(.sidebar,.admin-header,.nav-bar,.student-overview-card,.form-card,.gate-card,.profile-card,.contact-section,.receipt-card,.dashboard-card,.admin-card,.admin-card-header,.form-face,.settings-card,.history-card,.report-card,button,.btn,.button,[type=submit],input,select,textarea) {
+    box-shadow: none !important;
+}
+
+html body :is(.admin-header,.nav-bar) {
+    background: var(--csu-maroon) !important;
+    border-radius: 8px !important;
+}
+
+html body :is(.student-overview-card,.form-card,.gate-card,.profile-card,.contact-section,.receipt-card,.dashboard-card,.admin-card,.form-face,.settings-card,.history-card,.report-card) {
+    border-radius: 8px !important;
+}
+
+/* Replace the remaining legacy admin dashboard/table surfaces with portal components. */
+html body.admin-body-layout :is(.dashboard-container-admin,.dashboard-card-admin) {
+    color: var(--csu-ink) !important;
+    background: var(--csu-paper) !important;
+    border: 1px solid var(--csu-line) !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+html body.admin-body-layout .dashboard-container-admin {
+    padding: 12px !important;
+    align-items: flex-start !important;
+    justify-content: stretch !important;
+    overflow: visible !important;
+}
+html body.admin-body-layout .dashboard-card-admin {
+    max-width: none !important;
+    padding: 22px !important;
+    margin: 0 !important;
+}
+html body.admin-body-layout .admin-card-header {
+    border: 0 !important;
+    border-bottom: 1px solid var(--csu-line) !important;
+    border-radius: 0 !important;
+    padding-bottom: 14px !important;
+}
+html body.admin-body-layout .admin-card-header h3 { color: var(--csu-deep) !important; }
+html body.admin-body-layout .icon-btn {
+    color: var(--csu-maroon) !important;
+    background: #fff !important;
+    border: 1px solid var(--csu-line) !important;
+    border-radius: 7px !important;
+}
+html body.admin-body-layout .icon-btn.btn-delete { color: #fff !important; background: var(--csu-maroon) !important; }
+html body.admin-body-layout .table-wrapper { overflow-x: auto; border: 1px solid var(--csu-line); border-radius: 8px; }
+html body.admin-body-layout table { width: 100%; border: 0 !important; background: #fff !important; }
+html body.admin-body-layout table th {
+    color: #fff !important;
+    background: var(--csu-maroon) !important;
+    border: 0 !important;
+    border-bottom: 2px solid var(--csu-gold) !important;
+    padding: 14px 12px !important;
+}
+html body.admin-body-layout table td {
+    color: var(--csu-ink) !important;
+    background: #fff !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--csu-line) !important;
+    padding: 14px 12px !important;
+}
+html body.admin-body-layout table tr:last-child td { border-bottom: 0 !important; }
+html body.admin-body-layout table tbody tr:hover td { background: #fcf8f5 !important; }
+html body.admin-body-layout :is(.student-name-link,.due-date-text) { color: var(--csu-maroon) !important; }
+html body.admin-body-layout .search-panel { background: #fbf8f6 !important; border: 1px solid var(--csu-line) !important; border-radius: 8px !important; box-shadow: none !important; }
+html body.admin-body-layout :is(.icon-btn,.btn,.button,button,[type=submit]) { box-shadow: none !important; transform: none !important; }
+html body.admin-body-layout :is(.icon-btn,.btn,.button,button,[type=submit]):hover { transform: none !important; }
+
+/* Site-wide clean university portal styling for every rendered page. */
+html body,
+html body * ,
+html body *::before,
+html body *::after {
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+}
+html body {
+    color: var(--csu-ink) !important;
+    background-color: var(--csu-canvas) !important;
+}
+html body * { box-shadow: none !important; }
+html body :is(button,.btn,.button,[type=submit],.btn-pushable,.button_top):hover,
+html body :is(button,.btn,.button,[type=submit],.btn-pushable,.button_top):active {
+    transform: none !important;
+}
+html body :is(.card,.panel,.form-face,.success-card,.custom-modal,.receipt-error-card,.update-confirmation-card,main) {
+    color: var(--csu-ink) !important;
+    background-color: #fff !important;
+    border: 1px solid var(--csu-line) !important;
+    border-radius: 10px !important;
+}
+html body :is(h1,h2,h3,h4) { color: var(--csu-deep); font-weight: 600 !important; letter-spacing: normal !important; }
+html body :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+    border: 1px solid #d9d2d0 !important;
+    border-radius: 7px !important;
+}
+html body :is(table,th,td) { border-color: var(--csu-line) !important; }
+html body a { color: var(--csu-maroon); }
+html body a:hover { color: var(--csu-deep); }
+html body .btn-pushable { background: transparent !important; }
+html body .button_top { color: #fff !important; background: var(--csu-maroon) !important; border: 0 !important; border-radius: 7px !important; }
+html body .loader-text { color: #fff !important; background: var(--csu-maroon) !important; border-radius: 6px !important; }
+html body .admin-header .welcome-text,
+html body .nav-bar .welcome-text { color: #fff !important; }
+html body :is(.status-badge,.status-pill,.status-chip) { border-radius: 999px !important; }
+html body[class] * { box-shadow: none !important; }
+html body :is([class*="card"],[class*="panel"],[class*="section"],[class*="inner"],main) {
+    border-color: var(--csu-line) !important;
+    border-width: 1px !important;
+    border-style: solid !important;
+    border-radius: 10px !important;
+}
+html body[class] :is(h1,h2,h3,h4,h5,h6,th,.admin-table-title,.form-title,.welcome-text,button,.btn,.button) {
+    font-weight: 600 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+}
+html body[class] :is(.admin-header,.nav-bar) .welcome-text { color: #fff !important; }
+@media (max-width: 700px) {
+    html body :is(.dashboard-container,.dashboard-container-admin,.content-wrapper) { padding-left: 12px !important; padding-right: 12px !important; }
+    html body :is(.dashboard-card-admin,.dashboard-card,.student-overview-card,.form-card,.profile-card,.receipt-card) { padding: 16px !important; }
+}
+
+/* Student pages: override legacy student-only brutalist rules. */
+html body.dashboard-body {
+    color: var(--csu-ink) !important;
+    background: var(--csu-canvas) !important;
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+}
+html body.dashboard-body :is(.student-overview-card,.form-card,.gate-card,.profile-card,.contact-section,.receipt-card,.dashboard-card,.dashboard-card-admin,.student-profile-item,.required-doc-list li,.profile-field,.contact-details,.receipt-box,.fee-banner) {
+    color: var(--csu-ink) !important;
+    background-color: #fff !important;
+    border: 1px solid var(--csu-line) !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+html body.dashboard-body :is(.student-overview-card,.form-card,.gate-card,.profile-card,.contact-section,.receipt-card,.dashboard-card,.dashboard-card-admin) {
+    padding: 22px !important;
+}
+html body.dashboard-body :is(h1,h2,h3,h4,h5,h6,.section-title,.card-title,.form-title) {
+    color: var(--csu-deep) !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+}
+/* These request form headings are labels; keep them plain rather than card-like. */
+html body.dashboard-body .section-title {
+    display: block;
+    width: auto;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+html body.dashboard-body :is(button,.btn,.button,[type=submit],.notice-btn,.uv-notice-btn,.profile-action,.btn-continue,.uv-btn-yes) {
+    color: #fff !important;
+    background: var(--csu-maroon) !important;
+    border: 1px solid var(--csu-maroon) !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+}
+html body.dashboard-body :is(.btn-cancel-modal,.danger,.logout-link) { color: #fff !important; background: #9d2630 !important; }
+html body.dashboard-body :is(.menu-pdf,.menu-png) { color: var(--csu-deep) !important; background: var(--csu-gold) !important; border-color: #e3a323 !important; }
+html body.dashboard-body :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+    color: var(--csu-ink) !important;
+    background: #fff !important;
+    border: 1px solid #d9d2d0 !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+}
+html body.dashboard-body :is(table,.status-table) { border: 1px solid var(--csu-line) !important; border-collapse: collapse !important; }
+html body.dashboard-body :is(table th,.status-table th) {
+    color: #fff !important;
+    background: var(--csu-maroon) !important;
+    border: 1px solid #e5d7d4 !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+}
+html body.dashboard-body :is(table td,.status-table td) {
+    color: var(--csu-ink) !important;
+    background: #fff !important;
+    border: 1px solid var(--csu-line) !important;
+}
+html body.dashboard-body .receipt-page { color: var(--csu-ink) !important; background: var(--csu-canvas) !important; }
+html body.dashboard-body :is(.student-overview-card,.form-card,.gate-card,.profile-card,.contact-section,.receipt-card,.dashboard-card,.receipt-page,.receipt-page *) { box-shadow: none !important; }
+
+/* Maroon headers across student and admin pages. */
+html body :is(.admin-header,.nav-bar) {
+    color: #fff !important;
+    background: var(--csu-maroon) !important;
+    border-color: var(--csu-gold) !important;
+}
+html body :is(.admin-header,.nav-bar) :is(h1,h2,h3,.welcome-text) { color: #fff !important; }
+html body.dashboard-body :is(.page-header,.section-header,.card-header,.student-header,.dashboard-header) {
+    color: #fff !important;
+    background: var(--csu-maroon) !important;
+    border-color: var(--csu-maroon) !important;
+}
+html body.dashboard-body :is(.page-header,.section-header,.card-header,.student-header,.dashboard-header) :is(h1,h2,h3,h4,p,span) { color: #fff !important; }
+
+/* Student portal sidebar branding and maroon page header. */
+html body.dashboard-body .sidebar,
+html body.admin-body-layout .sidebar,
+html body.dashboard-body .sidebar.active {
+    color: #fff !important;
+    background: linear-gradient(180deg, #8f1019, #650912) !important;
+    border: 0 !important;
+    border-right: 4px solid #f4a51c !important;
+    box-shadow: 8px 0 24px rgba(59,8,14,.18) !important;
+}
+html body.admin-body-layout .sidebar.active {
+    color: #fff !important;
+    background: linear-gradient(180deg, #8f1019, #650912) !important;
+    border: 0 !important;
+    border-right: 4px solid #f4a51c !important;
+    box-shadow: 8px 0 24px rgba(59,8,14,.18) !important;
+}
+html body.dashboard-body .sidebar-header h3 { color: #fff !important; border-bottom-color: rgba(255,255,255,.3) !important; }
+html body.admin-body-layout .sidebar-header h3 { color: #fff !important; border-bottom-color: rgba(255,255,255,.3) !important; }
+html body.dashboard-body .sidebar-header p { color: rgba(255,255,255,.82) !important; }
+html body.admin-body-layout .sidebar-header p { color: rgba(255,255,255,.82) !important; }
+html body.admin-body-layout .sidebar-links a { color: #fff !important; }
+html body.admin-body-layout .sidebar-links a:hover,
+html body.admin-body-layout .sidebar-links a.active { color: #650912 !important; background: #f4a51c !important; }
+html body.dashboard-body .sidebar-links a { color: #fff !important; }
+html body.dashboard-body .sidebar-links a:hover,
+html body.dashboard-body .sidebar-links a.active { color: #650912 !important; background: #f4a51c !important; }
+html body.dashboard-body .admin-header {
+    color: #fff !important;
+    background: #8f1019 !important;
+    border: 0 !important;
+    border-bottom: 4px solid #f4a51c !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+html body.dashboard-body .admin-header .welcome-text { color: #fff !important; }
+html body:is(.dashboard-body,.admin-body-layout) .sidebar-brand-logo { width: 72px; height: 80px; margin: 8px auto 14px; display: grid; place-items: center; }
+html body:is(.dashboard-body,.admin-body-layout) .sidebar-brand-logo img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,.18)); }
+html body:is(.dashboard-body,.admin-body-layout) .sidebar-logo-fallback { width: 60px; height: 60px; display: grid; place-items: center; border: 2px solid #fff; border-radius: 50%; color: #650912; background: #f4a51c; font-weight: 700; }
+html body:is(.dashboard-body,.admin-body-layout) .sidebar-logo-fallback[hidden] { display: none; }
+html body:is(.dashboard-body,.admin-body-layout) .sidebar-header { text-align: center; }
+html body:is(.dashboard-body,.admin-body-layout) .sidebar-links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+html body:is(.dashboard-body,.admin-body-layout) .sidebar-links .icon-svg {
+    display: inline-block !important;
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    color: #fff !important;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    text-align: center;
+    vertical-align: middle;
+}
+html body:is(.dashboard-body,.admin-body-layout) .sidebar-links .dropdown-btn .icon-svg:last-child {
+    width: 14px;
+    height: 14px;
+    flex-basis: 14px;
+    margin-left: auto;
+}
+html body:is(.dashboard-body,.admin-body-layout) .sidebar-links hr {
+    border-color: rgba(255,255,255,.3) !important;
+}
+html body.admin-body-layout .admin-card-header { gap: 16px; }
+html body.admin-body-layout .dashboard-container-admin,
+html body.admin-body-layout .dashboard-card-admin,
+html body.admin-body-layout #trashForm { min-width: 0; width: 100%; }
+html body.admin-body-layout .table-wrapper { max-width: 100%; }
+html body.admin-body-layout .admin-table-title { overflow-wrap: anywhere; }
+html body.admin-body-layout .icon-btn .icon-svg { width: 18px; height: 18px; margin: 0; }
+html body.admin-body-layout .icon-btn.btn-delete .icon-svg { color: #fff !important; }
+html body.admin-body-layout .icon-btn.btn-search .icon-svg { color: var(--csu-maroon) !important; }
+html body.admin-body-layout .sidebar::-webkit-scrollbar-track { background: var(--csu-deep); }
+html body.admin-body-layout .sidebar::-webkit-scrollbar-thumb { background: var(--csu-gold); border: 2px solid var(--csu-deep); }
+
+html body .icon-svg.action-icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-inline-end: .5em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: -.12em;
+    flex: 0 0 auto;
+}
+html body svg.icon-svg {
+    width: 1em !important;
+    height: 1em !important;
+    max-width: 1em !important;
+    max-height: 1em !important;
+}
+html body .sidebar-links svg.icon-svg {
+    width: 22px !important;
+    height: 22px !important;
+    max-width: 22px !important;
+    max-height: 22px !important;
+}
+
+html body .action-search-input {
+    padding-left: 42px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238f1019' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m16 16 4 4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 14px center;
+    background-size: 16px;
+}
+
+/* Consistent registrar workspace surfaces and bounded interactive layouts. */
+html body.admin-body-layout .admin-main-content,
+html body.admin-body-layout .dashboard-container-admin,
+html body.admin-body-layout .dashboard-card-admin,
+html body.admin-body-layout .admin-card-header,
+html body.admin-body-layout .table-wrapper {
+    min-width: 0;
+    max-width: 100%;
+}
+html body.admin-body-layout .admin-main-content { width: 100%; }
+html body.admin-body-layout .admin-header {
+    min-height: 66px;
+    margin: 22px clamp(12px, 2.2vw, 30px);
+    padding: 16px 24px;
+}
+html body.admin-body-layout .dashboard-container-admin { padding: 12px clamp(10px, 1.7vw, 24px) !important; }
+html body.admin-body-layout .dashboard-card-admin { padding: clamp(14px, 2vw, 24px) !important; }
+html body.admin-body-layout :is(.admin-card-header,.card-header,.section-header) {
+    gap: 14px;
+    flex-wrap: wrap;
+}
+html body.admin-body-layout .sidebar {
+    width: min(280px, 88vw);
+    padding: 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+html body.admin-body-layout .sidebar-brand-logo {
+    width: 68px;
+    height: 76px;
+    margin: 8px auto 12px;
+}
+html body.admin-body-layout .sidebar-links { margin-top: 22px; }
+html body.admin-body-layout .sidebar-links li { margin-bottom: 7px; }
+html body.admin-body-layout .sidebar-links a { min-height: 44px; padding: 11px 12px; }
+html body.admin-body-layout .sidebar-links .icon-svg { color: #fff !important; }
+html body.admin-body-layout .sidebar-links a:hover .icon-svg,
+html body.admin-body-layout .sidebar-links a.active .icon-svg { color: #fff !important; }
+html body.admin-body-layout .sidebar-links .logout-link { margin-top: 12px; }
+html body.admin-body-layout :is(.status-pill,.status-pill-admin,.status-badge,.status-chip) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 26px;
+    padding: 4px 10px;
+    border: 2px solid #000 !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+    font-size: .76rem;
+    font-weight: 700 !important;
+    line-height: 1.25;
+}
+html body.admin-body-layout :is(.status-pill,.status-pill-admin).pending,
+html body.admin-body-layout .status-pending { color: #000 !important; background: #ffeb3b !important; }
+html body.admin-body-layout :is(.status-pill,.status-pill-admin).on-hold,
+html body.admin-body-layout .status-on-hold { color: #fff !important; background: #f44336 !important; }
+html body.admin-body-layout :is(.status-pill,.status-pill-admin).ready-for-release,
+html body.admin-body-layout .status-ready-for-release { color: #fff !important; background: #9c27b0 !important; }
+html body.admin-body-layout :is(.status-pill,.status-pill-admin).released,
+html body.admin-body-layout .status-released { color: #fff !important; background: #2196f3 !important; }
+html body.admin-body-layout :is(.status-pill,.status-pill-admin).verified,
+html body.admin-body-layout .status-verified { color: #000 !important; background: #70cc72 !important; }
+html body.admin-body-layout .status-paid { color: #000 !important; background: #62c2e4 !important; }
+html body.admin-body-layout .status-ready { color: #fff !important; background: #9c27b0 !important; }
+html body.admin-body-layout .ops-summary-item.status-onhold { color: #fff !important; background: #f44336 !important; }
+html body.admin-body-layout .header-actions .icon-btn {
+    border: 1px solid var(--csu-line);
+    border-radius: 9px;
+    box-shadow: 0 3px 10px rgba(48,38,42,.1);
+    transition: background-color .15s ease, color .15s ease, transform .15s ease;
+}
+html body.admin-body-layout .header-actions .btn-search { color: var(--csu-maroon); background: #fff; }
+html body.admin-body-layout .header-actions .btn-search:hover { color: #fff; background: var(--csu-maroon); }
+html body.admin-body-layout .header-actions .btn-delete { color: #fff; background: #b4232c; }
+html body.admin-body-layout .header-actions .icon-btn .icon-svg { width: 18px !important; height: 18px !important; max-width: 18px !important; max-height: 18px !important; }
+html body.admin-body-layout :is(.btn-confirm,.btn-ok,#confirm-update-request,.receipt-error-ok) {
+    color: #fff !important;
+    background: var(--csu-maroon) !important;
+    border: 1px solid var(--csu-maroon) !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+    font-weight: 650;
+    transition: background-color .15s ease, transform .15s ease;
+}
+html body.admin-body-layout :is(.btn-cancel,#cancel-update-confirmation) {
+    color: var(--csu-deep) !important;
+    background: #fff !important;
+    border: 1px solid var(--csu-line) !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+    font-weight: 650;
+    transition: background-color .15s ease, transform .15s ease;
+}
+html body.admin-body-layout :is(.btn-confirm,.btn-ok,#confirm-update-request,.receipt-error-ok):hover { background: var(--csu-deep) !important; }
+html body.admin-body-layout :is(.btn-cancel,#cancel-update-confirmation):hover { background: #f7f3f2 !important; }
+html body.admin-body-layout :is(.modal-overlay,.modal-backdrop) { padding: 16px; }
+html body.admin-body-layout :is(.custom-modal,.success-card,.receipt-error-card,.update-confirmation-card) {
+    box-sizing: border-box;
+    width: min(450px, calc(100vw - 32px));
+    max-width: 100%;
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    padding: clamp(18px, 5vw, 36px);
+    border: 1px solid var(--csu-line) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 18px 50px rgba(71,16,23,.18) !important;
+}
+html body.admin-body-layout .modal-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 380px) {
+    html body.admin-body-layout .modal-btns { grid-template-columns: 1fr; }
+}
+html body.admin-body-layout .floating-menu-wrapper { right: 20px; bottom: 20px; width: 68px; height: 68px; }
+html body.admin-body-layout .floating-menu { width: 68px; height: 68px; }
+html body.admin-body-layout .floating-menu :is(.menu-open-button,.menu-item) {
+    width: 64px;
+    height: 64px;
+    border: 1px solid var(--csu-line);
+    border-radius: 50%;
+    box-shadow: 0 6px 18px rgba(48,38,42,.14);
+}
+html body.admin-body-layout .floating-menu .menu-open-button { background: var(--csu-maroon); }
+html body.admin-body-layout .floating-menu .menu-lines .lines { background: #fff; }
+html body.admin-body-layout .floating-menu .menu-item { color: var(--csu-deep); background: var(--csu-gold-soft); }
+html body.admin-body-layout .floating-menu .menu-pdf,
+html body.admin-body-layout .floating-menu .menu-png { color: var(--csu-deep) !important; background: var(--csu-gold) !important; }
+html body.admin-body-layout .floating-menu .menu-open:checked ~ .menu-item:nth-child(3) { transform: translateY(-76px); }
+html body.admin-body-layout .floating-menu .menu-open:checked ~ .menu-item:nth-child(4) { transform: translateY(-152px); }
+html body.admin-body-layout .floating-menu .menu-open:checked ~ .menu-item:nth-child(5) { transform: translateY(-228px); }
+
+
+
+@media (max-width: 700px) {
+    html body.admin-body-layout .admin-header { margin: 12px; padding: 14px 16px; }
+    html body.admin-body-layout .dashboard-container-admin { padding: 8px !important; }
+    html body.admin-body-layout .dashboard-card-admin { padding: 14px !important; }
+    html body.admin-body-layout .floating-menu-wrapper { right: 12px; bottom: 12px; }
+}
+
+html body .student-page-brand {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin: 18px auto 20px; color: var(--csu-deep); font-weight: 650;
+    text-align: center;
+}
+html body .student-page-brand img { display: block; width: 42px; height: 48px; object-fit: contain; }
+html body .student-page-brand img[hidden] { display: none; }
+
+/* Soft, consistent CSU surfaces with accessible focus states. */
+html body :is(
+    .dashboard-card,
+    .dashboard-card-admin,
+    .student-overview-card,
+    .form-card,
+    .gate-card,
+    .profile-card,
+    .contact-section,
+    .receipt-card,
+    .admin-card,
+    .settings-card,
+    .history-card,
+    .report-card,
+    .form-face,
+    .card,
+    .panel
+) {
+    box-shadow: 0 8px 24px rgba(48, 38, 42, .07) !important;
+}
+
+html body :is(button,.btn,.button,[type=submit],.profile-action,.notice-btn,.uv-notice-btn,.btn-continue):focus-visible,
+html body :is(a,input,select,textarea,[tabindex]):focus-visible {
+    outline: 3px solid rgba(244, 165, 28, .45) !important;
+    outline-offset: 2px;
+}
+
+html body :is(table,.status-table) tbody tr:hover td {
+    background-color: #fcf8f6 !important;
+}
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* Animated document loader, using the existing maroon and gold palette. */
+html body .loader {
+    --background: linear-gradient(135deg, #8f1019, #650912);
+    --shadow: rgba(101, 9, 18, .2);
+    --page: rgba(255, 255, 255, .4);
+    --page-fold: rgba(244, 165, 28, .52);
+    --duration: 3s;
+    position: relative !important;
+    display: block !important;
+    width: 200px !important;
+    height: 140px !important;
+    margin: 0 auto !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #fff !important;
+    box-shadow: none !important;
+}
+
+html body .loader::before,
+html body .loader::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 80% !important;
+    bottom: 8px !important;
+    width: 120px !important;
+    height: auto !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: 0 16px 12px var(--shadow) !important;
+    transform: rotate(-6deg) !important;
+}
+
+html body .loader::before { left: 4px !important; }
+html body .loader::after { right: 4px !important; transform: rotate(6deg) !important; }
+html body .loader-symbols { position: absolute !important; width: 0 !important; height: 0 !important; overflow: hidden !important; }
+
+html body .loader > div {
+    position: relative !important;
+    z-index: 1 !important;
+    width: 100% !important;
+    height: 100% !important;
+    perspective: 600px !important;
+    border: 0 !important;
+    border-radius: 13px !important;
+    background-image: var(--background) !important;
+    box-shadow: 0 4px 6px var(--shadow) !important;
+}
+
+html body .loader ul {
+    position: relative !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+html body .loader li {
+    --r: 180deg;
+    --o: 0;
+    --c: var(--page);
+    position: absolute !important;
+    top: 10px !important;
+    left: 10px !important;
+    color: var(--c) !important;
+    opacity: var(--o);
+    transform: rotateY(var(--r));
+    transform-origin: 100% 50% !important;
+    animation: var(--duration) ease infinite !important;
+}
+
+html body .loader li:nth-child(2) { --c: var(--page-fold); animation-name: page-2 !important; }
+html body .loader li:nth-child(3) { --c: var(--page-fold); animation-name: page-3 !important; }
+html body .loader li:nth-child(4) { --c: var(--page-fold); animation-name: page-4 !important; }
+html body .loader li:nth-child(5) { --c: var(--page-fold); animation-name: page-5 !important; }
+html body .loader li:first-child { --r: 0deg; --o: 1; }
+html body .loader li:last-child { --o: 1; }
+html body .loader li svg { display: block !important; width: 90px !important; height: 120px !important; }
+html body .loader > span { display: block !important; }
+html body .loader > .visually-hidden { display: block !important; }
+
+@keyframes page-2 {
+    0% { transform: rotateY(180deg); opacity: 0; }
+    20% { opacity: 1; }
+    35%, 100% { opacity: 0; }
+    50%, 100% { transform: rotateY(0deg); }
+}
+@keyframes page-3 {
+    15% { transform: rotateY(180deg); opacity: 0; }
+    35% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+    65%, 100% { transform: rotateY(0deg); }
+}
+@keyframes page-4 {
+    30% { transform: rotateY(180deg); opacity: 0; }
+    50% { opacity: 1; }
+    65%, 100% { opacity: 0; }
+    80%, 100% { transform: rotateY(0deg); }
+}
+@keyframes page-5 {
+    45% { transform: rotateY(180deg); opacity: 0; }
+    65% { opacity: 1; }
+    80%, 100% { opacity: 0; }
+    95%, 100% { transform: rotateY(0deg); }
+}
+
+html body .loader-text,
+html body .receipt-loader-text {
+    margin: 18px 0 0 !important;
+    padding: 0 !important;
+    color: var(--csu-deep) !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-size: .95rem !important;
+    font-weight: 600 !important;
+    letter-spacing: .01em !important;
+    text-align: center !important;
+    text-transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html body .loader li { animation: none !important; }
+}
+
+/* Shared modal polish: confirmations and success/error notices. */
+
+/* Keep one page surface: remove the nested content card behind admin forms. */
+html body.admin-body-layout .dashboard-container-admin > .dashboard-card-admin {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Header rows align with their content and do not render as nested cards. */
+html body.admin-body-layout .admin-card-header,
+html body.admin-body-layout .card-header-flex {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+html body.admin-body-layout .admin-card-header {
+    border-bottom: 1px solid var(--csu-line) !important;
+}
+html body.admin-body-layout .table-wrapper,
+html body.admin-body-layout .receipt-card .receipt-table-wrap {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0 !important;
+}
+/* Keep the logbook table edges in line with the page header. */
+html body.admin-body-layout .logbook-table-wrapper {
+    box-sizing: border-box;
+    width: auto !important;
+    max-width: none;
+    margin: 0 clamp(12px, 2.2vw, 30px) !important;
+}
+@media (max-width: 640px) {
+    html body.admin-body-layout :is(.admin-card-header, .card-header-flex, .table-wrapper, .receipt-card .receipt-table-wrap) { width: 100%; }
+}
+
+/* Align the outer white content surface with the maroon page header. */
+html body.admin-body-layout .dashboard-container-admin {
+    box-sizing: border-box;
+    width: auto;
+    margin-inline: clamp(12px, 2.2vw, 30px) !important;
+    padding: 12px 0 !important;
+}
+html body.admin-body-layout .receipt-container {
+    box-sizing: border-box;
+    padding-inline: 0 !important;
+}
+html body.admin-body-layout .receipt-card {
+    box-sizing: border-box;
+    margin: 12px clamp(12px, 2.2vw, 30px) !important;
+}
+
+/* ===== Confirmation modal: Soft centered (option 1) ===== */
+html body .custom-modal > svg.icon-svg:first-child,
+html body .update-confirmation-card > svg.icon-svg:first-child {
+    display: block;
+    width: 56px !important;
+    height: 56px !important;
+    max-width: none !important;
+    max-height: none !important;
+    padding: 15px;
+    box-sizing: border-box;
+    margin: 0 auto 14px !important;
+    border-radius: 50%;
+    background: #fbeaea;
+    color: #8f1019;
+}
+html body .custom-modal .modal-title,
+html body .update-confirmation-card h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #650912;
+    text-transform: none;
+}
+html body .custom-modal .modal-text,
+html body .update-confirmation-card p {
+    margin: 8px 0 0;
+    font-size: .9rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #71666a;
+}
+html body :is(.modal-btns, .update-confirmation-actions, .uv-modal-actions, .modal-action-btns) {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+html body :is(.modal-btns, .update-confirmation-actions, .uv-modal-actions, .modal-action-btns) button {
+    flex: 1;
+    padding: 11px 8px;
+    font-size: .9rem;
+    justify-content: center;
+}
+html body :is(.btn-cancel, .uv-btn-no, .btn-no, .btn-cancel-modal, #cancel-update-confirmation) { order: 1; }
+html body :is(.btn-confirm, .btn-delete, .uv-btn-yes, .btn-yes, .btn-continue, #confirm-update-request) { order: 2; }
+html body :is(.modal-btns, .update-confirmation-actions, .uv-modal-actions, .modal-action-btns) svg.icon-svg {
+    display: none !important;
+}
+
+/* ===== Success modal: Green check + progress bar (option 1) ===== */
+html body.admin-body-layout .success-card,
+html body .success-card {
+    position: relative;
+    overflow: hidden;
+    width: min(340px, calc(100vw - 32px));
+    max-width: 340px;
+    padding: 30px 24px 36px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #e8dfdc;
+    border-radius: 12px;
+}
+html body .success-card h2 {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    color: #650912 !important;
+    box-shadow: none !important;
+    font-size: 1.2rem !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+}
+html body :is(.btn-cancel, .uv-btn-no, .btn-no, .btn-cancel-modal, #cancel-update-confirmation) {
+    color: #650912 !important;
+    background: #fff !important;
+    border: 1px solid #e8dfdc !important;
+}
+html body :is(.btn-confirm, .btn-delete, .uv-btn-yes, .btn-yes, .btn-continue, #confirm-update-request) {
+    color: #fff !important;
+    background: #8f1019 !important;
+    border: 1px solid #8f1019 !important;
+}
+html body .success-card p {
+    margin: 8px 0 0 !important;
+    color: #71666a !important;
+    font-size: .9rem !important;
+    font-weight: 400 !important;
+    line-height: 1.5;
+    text-transform: none !important;
+}
+html body .success-card .circle-wrap {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    animation: csuPop .4s cubic-bezier(.2, .9, .3, 1.3) both;
+}
+html body .success-card .circle-check { width: 64px; height: 64px; opacity: 1 !important; }
+html body .success-card .circle-spinner-inner { display: none !important; }
+html body .circle-check-bg {
+    stroke: #2e9e5b;
+    stroke-width: 6;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+    transform-origin: 50px 50px;
+    transform: rotate(-90deg);
+}
+html body .circle-check-tick {
+    stroke: #2e9e5b;
+    stroke-width: 8;
+    stroke-dasharray: 60;
+    stroke-dashoffset: 60;
+}
+html body .show-check .circle-check-bg { animation: csuDraw .6s ease forwards; }
+html body .show-check .circle-check-tick { animation: csuDraw .35s .45s ease forwards; }
+html body .success-card::before,
+html body .success-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 4px;
+}
+html body .success-card::before { width: 100%; background: #f1ebe8; }
+html body .success-card::after { width: 0; background: #f4a51c; animation: csuBar 2.5s linear forwards; }
+@keyframes csuDraw { to { stroke-dashoffset: 0; } }
+@keyframes csuBar { to { width: 100%; } }
+@keyframes csuPop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* Shared modern modal design across student and admin pages. */
+html body :is(.success-card, .receipt-success-card, .profile-notice) {
+    position: relative !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    width: min(340px, calc(100vw - 32px)) !important;
+    max-width: 340px !important;
+    min-height: 0 !important;
+    padding: 30px 24px 36px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: center !important;
+    background: #fff !important;
+    border: 1px solid #e8dfdc !important;
+    border-radius: 12px !important;
+    box-shadow: 0 18px 50px rgba(71,16,23,.18) !important;
+}
+html body :is(.success-card, .receipt-success-card, .profile-notice) :is(h2, .receipt-success-title) {
+    display: block !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #650912 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 1.2rem !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+}
+html body :is(.success-card, .receipt-success-card, .profile-notice) :is(p, .receipt-success-text) {
+    margin: 8px 0 0 !important;
+    color: #71666a !important;
+    font-size: .9rem !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    text-transform: none !important;
+}
+html body :is(.success-card, .receipt-success-card, .profile-notice) :is(.circle-wrap, .receipt-success-icon, .profile-notice-icon) {
+    width: 64px !important;
+    height: 64px !important;
+    margin: 0 auto 14px !important;
+    animation: csuPop .4s cubic-bezier(.2,.9,.3,1.3) both;
+}
+html body :is(.success-card, .receipt-success-card, .profile-notice) :is(.circle-check, .receipt-success-icon svg, .profile-notice-icon) {
+    width: 64px !important;
+    height: 64px !important;
+    opacity: 1 !important;
+}
+html body :is(.success-card, .receipt-success-card, .profile-notice) .circle-spinner-inner { display: none !important; }
+html body :is(.receipt-success-card, .profile-notice) :is(.receipt-success-circle, .profile-notice-icon circle) {
+    fill: none;
+    stroke: #2e9e5b;
+    stroke-width: 6;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+    transform-origin: 50% 50%;
+    transform: rotate(-90deg);
+}
+html body :is(.receipt-success-card, .profile-notice) :is(.receipt-success-check, .profile-notice-icon polyline) {
+    fill: none;
+    stroke: #2e9e5b;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 60;
+    stroke-dashoffset: 60;
+}
+html body .profile-notice.is-error .profile-notice-icon :is(circle, line) { stroke: #c62828 !important; }
+html body .show-check :is(.circle-check-bg, .receipt-success-circle, .profile-notice-icon circle) { animation: csuDraw .6s ease forwards; }
+html body .show-check :is(.circle-check-tick, .receipt-success-check, .profile-notice-icon polyline) { animation: csuDraw .35s .45s ease forwards; }
+html body :is(.success-card, .receipt-success-card, .profile-notice)::before,
+html body :is(.success-card, .receipt-success-card, .profile-notice)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 4px;
+}
+html body :is(.success-card, .receipt-success-card, .profile-notice)::before { width: 100%; background: #f1ebe8; }
+html body :is(.success-card, .receipt-success-card, .profile-notice)::after { width: 0; background: #f4a51c; animation: csuBar 2.5s linear forwards; }
+
+/* Confirmation cards and icons use the same soft centered layout everywhere. */
+html body .custom-modal,
+html body .update-confirmation-card,
+html body #confirmModal .modal-box {
+    box-sizing: border-box !important;
+    width: min(420px, calc(100vw - 32px)) !important;
+    max-width: 420px !important;
+    padding: 30px 24px !important;
+    color: #302c35 !important;
+    text-align: center !important;
+    background: #fff !important;
+    border: 1px solid #e8dfdc !important;
+    border-radius: 12px !important;
+    box-shadow: 0 18px 50px rgba(71,16,23,.18) !important;
+}
+html body .custom-modal > :is(svg.icon-svg, .modal-svg),
+html body .custom-modal > div:first-child:has(> svg.icon-svg),
+html body .update-confirmation-card > :is(svg.icon-svg, .update-confirmation-icon) {
+    display: grid !important;
+    place-items: center !important;
+    width: 56px !important;
+    height: 56px !important;
+    max-width: none !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+    padding: 15px !important;
+    margin: 0 auto 14px !important;
+    color: #8f1019 !important;
+    background: #fbeaea !important;
+    border-radius: 50% !important;
+    font-size: 26px !important;
+}
+html body .custom-modal > :is(svg.icon-svg, .modal-svg) { stroke: currentColor; }
+html body .custom-modal > .modal-svg svg,
+html body .custom-modal > div:first-child:has(> svg.icon-svg) > svg.icon-svg,
+html body .custom-modal > #modalIconContainer svg { width: 26px !important; height: 26px !important; max-width: none !important; max-height: none !important; }
+html body .custom-modal > #modalIconContainer { display: grid !important; place-items: center !important; width: 56px !important; height: 56px !important; padding: 15px !important; margin: 0 auto 14px !important; color: #8f1019 !important; background: #fbeaea !important; border-radius: 50% !important; }
+html body .custom-modal .modal-title,
+html body .custom-modal h2,
+html body .update-confirmation-card h2,
+html body #confirmModal .modal-title-txt {
+    margin: 0 !important;
+    color: #650912 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 1.15rem !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+}
+html body .custom-modal .modal-text,
+html body .custom-modal p,
+html body .update-confirmation-card p,
+html body #confirmModal .modal-box p {
+    margin: 8px 0 0 !important;
+    color: #71666a !important;
+    font-size: .9rem !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    text-transform: none !important;
+}
+html body :is(.modal-btns, .update-confirmation-actions, .uv-modal-actions, .modal-action-btns) {
+    display: flex !important;
+    gap: 10px !important;
+    margin: 20px 0 0 !important;
+}
+html body :is(.modal-btns, .update-confirmation-actions, .uv-modal-actions, .modal-action-btns) button {
+    flex: 1 1 0 !important;
+    min-height: 42px !important;
+    padding: 10px 12px !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+    font-size: .9rem !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+}
+html body :is(.btn-confirm, .btn-delete, .uv-btn-yes, .btn-yes, .btn-continue, #confirm-update-request) { order: 1 !important; }
+html body :is(.btn-cancel, .uv-btn-no, .btn-no, .btn-cancel-modal, #cancel-update-confirmation) { order: 2 !important; }
+html body :is(.modal-btns, .update-confirmation-actions, .uv-modal-actions, .modal-action-btns) svg.icon-svg { display: none !important; }
+
+/* Confirmation buttons: primary action first, cancellation second. */
+html body.admin-body-layout #update-confirmation-modal #confirm-update-request { order: 1 !important; }
+html body.admin-body-layout #update-confirmation-modal #cancel-update-confirmation { order: 2 !important; }
+html body.admin-body-layout #confirmModal .btn-confirm,
+html body.admin-body-layout #confirmModal .btn-continue { order: 1 !important; }
+html body.admin-body-layout #confirmModal .btn-cancel,
+html body.admin-body-layout #confirmModal .btn-cancel-modal { order: 2 !important; }
+
+/* Trash actions keep the restore and delete symbols easy to distinguish. */
+html body.admin-body-layout .icon-btn.btn-restore,
+html body.admin-body-layout .icon-btn.btn-restore .icon-svg { color: #27864a !important; }
+html body.admin-body-layout .icon-btn.btn-delete { color: #fff !important; background: var(--csu-maroon) !important; border-color: var(--csu-maroon) !important; }
+html body.admin-body-layout .icon-btn.btn-delete .icon-svg { color: #fff !important; }
+html body.admin-body-layout .admin-card-header :is(.icon-btn.btn-restore, .icon-btn.btn-delete) {
+    width: 54px !important;
+    height: 56px !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+}
+html body.admin-body-layout .admin-card-header .icon-btn :is(.icon-svg, i) {
+    width: 20px !important;
+    height: 20px !important;
+    max-width: 20px !important;
+    max-height: 20px !important;
+    margin: 0 !important;
+    font-size: 20px !important;
+}
+html body.admin-body-layout #headerSearchBtn,
+html body.admin-body-layout #headerDeleteBtn {
+    width: 54px !important;
+    height: 56px !important;
+    flex: 0 0 54px !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+}
+html body.admin-body-layout :is(#headerSearchBtn, #headerDeleteBtn) .icon-svg {
+    width: 20px !important;
+    height: 20px !important;
+    max-width: 20px !important;
+    max-height: 20px !important;
+    margin: 0 !important;
+}
+/* ===== Notice modal (Option 1) ===== */
+
+html body .notice-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 90000;
+}
+html body .notice-overlay.is-open { display: flex; }
+
+html body .notice-modal {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 520px;
+    padding: 36px 32px 32px;
+    text-align: center;
+    background: #fff;
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 18px 50px rgba(71, 16, 23, 0.25);
+    animation: notice-pop 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes notice-pop {
+    from { transform: scale(0.85); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+}
+
+html body .notice-icon {
+    display: grid;
+    place-items: center;
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #fbeaea;
+    color: #8f1019;
+}
+html body .notice-icon svg {
+    display: block !important;
+    width: 34px !important;
+    height: 34px !important;
+    max-width: 34px !important;
+    max-height: 34px !important;
+    margin: 0 !important;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+html body .notice-modal h2 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #2d2a2e;
+}
+html body .notice-modal p {
+    margin: 12px 0 26px;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #71666a;
+}
+
+/* OK button: gaya ng nasa screenshot (maroon, puting font) */
+html body .notice-modal .notice-ok {
+    min-width: 84px;
+    height: 44px;
+    margin-top: 14px;
+    padding: 0 18px !important;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: none !important;
+    color: #fff !important;
+    background: #8f1019 !important;
+    border: 1px solid #8f1019 !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    transform: none !important;
+    cursor: pointer;
+}
+html body .notice-modal .notice-ok:hover { background: #740d14 !important; border-color: #740d14 !important; }
+html body .notice-modal .notice-ok:focus-visible { outline: 3px solid #fbeaea; outline-offset: 2px; }
+
+@media (max-width: 480px) {
+    html body .notice-modal { padding: 28px 20px 24px; }
+    html body .notice-modal h2 { font-size: 1.35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html body .notice-modal { animation: none; }
+}
